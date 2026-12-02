@@ -108,4 +108,4 @@ Issues and pull requests are welcome, especially for timetable corrections. Plea
 
 ## License
 
-Add a license of your choice (for example MIT) in a `LICENSE` file. The timetable data belongs to IIT Ropar.
+`MIT LICENSE`. The timetable data belongs to IIT Ropar.
