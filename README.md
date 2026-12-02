@@ -30,8 +30,6 @@ cd iitrpr-bus
 # open index.html in your browser
 ```
 
-(If the file is still named `iit-ropar-bus-planner.html`, rename it to `index.html`.)
-
 ## Deploy on GitHub Pages
 
 1. Push `index.html` to the `main` branch.
