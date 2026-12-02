@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>IIT Ropar – Smart Bus Schedule &amp; Journey Planner</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f3f5f9;--sf:#fff;--tx:#14213d;--mu:#55627a;--nv:#12305f;--bd:#d5dbe6;--gn:#0b6b3a;--gnb:#e3f4ea;--bl:#1a4fa0;--blb:#e6eefb;--gy:#6b7280;--gyb:#eceef2;--or:#8a4a00;--orb:#fff0db;--rd:#a11d1d;--rdb:#fde8e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1524;--sf:#162036;--tx:#e8edf7;--mu:#a3afc6;--nv:#8fb2ee;--bd:#2c3a58;--gn:#7fe0a9;--gnb:#12321f;--bl:#9bbcf5;--blb:#172b4f;--gy:#b4bac6;--gyb:#222c42;--or:#ffc880;--orb:#3a2810;--rd:#ffa3a3;--rdb:#401818}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Inter,Roboto,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:#12305f;color:#fff;padding:14px 16px}
+.w{max-width:1000px;margin:0 auto}.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.logo{display:flex;gap:12px;align-items:center}.mark{width:44px;height:44px;border:2px solid #fff;border-radius:6px;display:grid;place-items:center;font-weight:700}
+h1{font-size:1.1rem;margin:0}header small{opacity:.85}
+.clk{text-align:right}.clk b{font-size:1.7rem;font-variant-numeric:tabular-nums;display:block;line-height:1.1}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.8rem;font-weight:600}
+main{max-width:1000px;margin:0 auto;padding:16px}
+nav{display:flex;gap:8px;margin-bottom:12px}
+button,select,input{font:inherit;color:var(--tx)}
+.tab,.btn{border:1px solid var(--bd);background:var(--sf);padding:8px 14px;border-radius:6px;cursor:pointer;min-height:44px}
+.tab[aria-selected=true],.btn.p{background:var(--nv);color:#fff;border-color:var(--nv)}
+:root[data-x] .x{}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:16px;margin-bottom:14px}
+.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+label{display:block;font-size:.85rem;font-weight:600;color:var(--mu);margin-bottom:4px}
+select,input[type=date],input[type=time]{width:100%;padding:9px;border:1px solid var(--bd);border-radius:6px;background:var(--sf);min-height:44px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.notice{background:var(--blb);border-left:4px solid var(--bl);padding:10px 14px;border-radius:4px;font-size:.9rem;margin-bottom:14px}
+.opt{border:1px solid var(--bd);border-radius:8px;padding:12px;margin:8px 0;background:var(--sf);cursor:pointer}
+.opt.up{border:2px solid var(--gn);background:var(--gnb)}.opt.sel{outline:2px solid var(--nv)}
+.opt .h{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.big{font-size:1.3rem;font-weight:700;font-variant-numeric:tabular-nums}
+.tag{font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:4px;margin-right:4px;display:inline-block}
+.gn{background:var(--gnb);color:var(--gn)}.bl{background:var(--blb);color:var(--bl)}.gy{background:var(--gyb);color:var(--gy)}.or{background:var(--orb);color:var(--or)}.rd{background:var(--rdb);color:var(--rd)}
+.msg{padding:12px;border-radius:6px;margin:8px 0}
+ol.tl{list-style:none;margin:10px 0 0;padding:0 0 0 14px;border-left:3px solid var(--bl)}
+ol.tl li{padding:3px 0 3px 10px;position:relative}ol.tl li:before{content:"";position:absolute;left:-21px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--sf);border:3px solid var(--bl)}
+ol.tl li.b:before{border-color:var(--gn);background:var(--gn)}ol.tl li.d:before{border-color:var(--nv);background:var(--nv)}
+ol.tl small{color:var(--mu);margin-left:6px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--bd)}td.t{font-variant-numeric:tabular-nums;white-space:nowrap}
+.done{opacity:.6}.chips button{margin:0 6px 6px 0;padding:4px 10px;min-height:36px}
+h2{font-size:1.05rem;margin:0 0 8px}h3{font-size:1rem;margin:12px 0 4px}
+footer{max-width:1000px;margin:0 auto;padding:0 16px 24px;color:var(--mu);font-size:.85rem}
+.hide{display:none}
+@media print{header .clk,nav,.noprint,.notice~.noprint{display:none!important}body{background:#fff;color:#000}.card{break-inside:avoid;border-color:#999}}
+</style></head><body>
+<header><div class="w top"><div class="logo"><div class="mark" aria-hidden="true">IIT</div><div><h1>IIT Ropar – Smart Bus Schedule &amp; Journey Planner</h1><small>Indian Institute of Technology Ropar, Rupnagar, Punjab</small></div></div>
+<div class="clk" aria-live="off"><b id="clk">--:--:--</b><span id="dt"></span><br><span class="pill" id="sty" style="background:#fff;color:#12305f"></span></div></div></header>
+<main>
+<div class="notice">Bus timings are based on the official IIT Ropar timetable (effective 27-07-2026). Actual timings may vary due to operational conditions. Please carry your IIT Ropar Institute Identity Card. Results are <b>scheduled timings, not live GPS tracking</b>, and seats are not guaranteed.</div>
+<nav role="tablist"><button class="tab" role="tab" id="t1" aria-selected="true">Journey Planner</button><button class="tab" role="tab" id="t2" aria-selected="false">Full Bus Schedule</button></nav>
+<section id="p1">
+<div class="card"><h2>Plan your journey</h2>
+<div class="row" style="margin:0 0 10px"><button class="btn" id="c2c">Campus → City</button><button class="btn" id="cc">City → Campus</button></div>
+<div class="g"><div><label for="a">From (boarding point)</label><select id="a"></select></div><div><label for="b">To (destination)</label><select id="b"></select></div>
+<div><label for="d">Date</label><input type="date" id="d"></div><div><label for="pt">Depart after (optional)</label><input type="time" id="pt"></div></div>
+<div class="row"><label style="margin:0"><input type="checkbox" id="hol"> Institute holiday (use Saturday/Holiday schedule)</label></div>
+<div class="row"><button class="btn p" id="go">Search Buses</button><button class="btn" id="sw">⇄ Swap</button><button class="btn" id="sv">☆ Save route</button><button class="btn" id="rs">Reset</button></div>
+<div class="chips" id="chips" style="margin-top:10px"></div></div>
+<div id="res" aria-live="polite"></div></section>
+<section id="p2" class="hide">
+<div class="card noprint"><h2>Full Bus Schedule</h2><div class="g">
+<div><label for="fd">Day</label><select id="fd"></select></div><div><label for="fr">Route</label><select id="fr"></select></div>
+<div><label for="fa">Boarding point</label><select id="fa"></select></div><div><label for="fb">Destination</label><select id="fb"></select></div></div>
+<div class="row"><button class="btn" id="pr">Print timetable</button></div></div>
+<div id="sch"></div></section>
+</main>
+<footer>Source: official IIT Ropar bus schedule PDF (w.e.f. 27-07-2026). Always confirm on the <a href="https://www.iitrpr.ac.in/institute-bus-facility" rel="noopener">official Institute Bus Facility page</a>. Buses run point-to-point at authorized stops only. For grievances, contact the Facilities Section — do not argue with drivers. No personal data is collected; saved routes stay in your browser.</footer>
+<script>
+const S={c:"Main Campus",nbs:"New Bus Stand",rly:"Old Bus Stand / Railway Station",pol:"Police Lines",surjit:"Surjit Hospital Light Point",over:"Overbridge",bela:"Bela Chowk",gs:"GS Resort (Near HMT)",ogs:"Opposite GS Resort (Near HMT)"};
+const K={P:"Pick-up",D:"Drop-off",B:"Pick-up / drop-off"};
+const DT={mt:"Monday–Thursday",f:"Friday",sh:"Saturday & Institute Holidays",su:"Sunday"};
+const WD=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const P=s=>s.split(";").map(x=>{const[a,b,c]=x.trim().split(" ");return{s:a,t:+b.slice(0,2)*60+ +b.slice(3),k:c}});
+const R=(n,name,note,s)=>({n,name,note,mon:/Monday/.test(note),st:P(s)});
+const BE="Local Trip to Bela Chowk and back",RT="Local Round Trip",BP="Local Trip to Bus Stand and Police Lines";
+const R5="c 17:00 P;surjit 17:10 D;gs 17:12 D;bela 17:15 D;bela 17:18 P;ogs 17:21 P;surjit 17:23 P;c 17:31 D";
+const SH=[
+R(1,RT,"","c 08:30 P;nbs 08:42 B;rly 08:45 B;pol 08:52 B;surjit 08:57 B;c 09:05 D"),
+R(2,BE,"PDF prints 10:48/10:50/10:58 as “PM”; read here as AM (sequence). Please verify.","c 10:30 P;surjit 10:40 D;gs 10:42 D;bela 10:45 B;ogs 10:48 P;surjit 10:50 P;c 10:58 D"),
+R(3,BE,"","c 11:10 P;surjit 11:20 D;gs 11:22 D;bela 11:25 D;bela 13:25 P;ogs 13:28 P;surjit 13:30 P;c 13:38 D"),
+R(4,BE,"","c 15:00 P;surjit 15:10 D;gs 15:12 D;bela 15:15 B;ogs 15:18 P;surjit 15:20 P;c 15:28 D"),
+R(5,BE,"","c 16:00 P;surjit 16:10 D;gs 16:12 D;bela 16:15 D;bela 16:17 P;ogs 16:20 P;surjit 16:22 P;c 16:30 D"),
+R(6,RT,"","c 17:30 P;surjit 17:40 D;ogs 17:42 D;bela 17:45 B;ogs 17:48 P;pol 17:55 P;surjit 18:00 P;c 18:08 D"),
+R(7,"Local Round Trip to Police Lines","","c 18:40 P;nbs 18:52 B;rly 18:55 B;pol 19:02 B;surjit 19:07 P;bela 19:12 B;ogs 19:15 P;surjit 19:17 P;c 19:25 D")];
+const D={
+mt:[R(1,"Railway Station pickup","Mondays only. Pickup is 10 minutes after train arrival (or later).","c 05:05 P;nbs 05:17 B;rly 05:20 B;c 05:40 D"),
+R(2,RT,"","c 08:15 P;nbs 08:27 B;rly 08:30 B;pol 08:37 B;surjit 08:42 P;over 08:45 P;c 08:50 D"),
+R(3,RT,"","c 09:05 P;nbs 09:17 B;rly 09:20 B;pol 09:27 B;bela 09:37 B;surjit 09:42 P;over 09:45 P;c 09:50 D"),
+R(4,BE,"","c 15:10 P;surjit 15:20 D;gs 15:22 D;bela 15:25 D;bela 16:30 P;ogs 16:33 P;surjit 16:35 P;c 16:43 D"),
+R(5,BE,"",R5),
+R(6,"Local Trip to Bus Stand and Police Lines","","c 17:50 P;over 17:55 D;nbs 18:02 B;rly 18:05 B;pol 18:12 B;surjit 18:17 P;c 18:25 D"),
+R(7,RT,"","c 19:00 P;surjit 19:10 D;pol 19:20 B;bela 19:30 B;gs 19:33 P;surjit 19:35 P;c 19:43 D")],
+f:[R(1,BP,"","c 08:15 P;nbs 08:27 B;rly 08:30 B;pol 08:37 B;surjit 08:42 P;over 08:45 P;c 08:50 D"),
+R(2,BE,"","c 09:05 P;nbs 09:17 B;rly 09:20 B;pol 09:27 B;bela 09:37 B;surjit 09:42 P;over 09:45 P;c 09:50 D"),
+R(3,"Local Trip to Railway Station, Bela Chowk and back","","c 14:30 P;nbs 14:42 D;rly 14:45 D;pol 14:52 D;bela 15:02 D;bela 16:30 P;surjit 16:33 P;over 16:38 P;c 16:43 D"),
+R(4,BE,"",R5),
+R(5,BE+" (added)","","c 17:30 P;surjit 17:38 D;gs 17:40 D;bela 17:43 D;bela 17:44 P;ogs 17:47 P;surjit 17:49 P;c 17:57 D"),
+R(6,RT,"","c 17:50 P;over 17:55 D;nbs 18:02 B;rly 18:05 B;pol 18:12 B;surjit 18:17 B;c 18:25 D"),
+R(7,BE,"","c 18:15 P;surjit 18:25 D;gs 18:27 D;bela 18:29 D;bela 19:15 P;ogs 19:18 P;surjit 19:21 P;c 19:28 D"),
+R(8,RT,"PDF lists 7 times for 6 stop labels; the 19:45 stop (Surjit Hospital pick-up) is assumed. Please verify with Facilities.","c 19:10 P;surjit 19:20 D;pol 19:30 D;bela 19:40 P;ogs 19:43 P;surjit 19:45 P;c 19:53 D"),
+R(9,RT,"First come, first served; if seats are full, commuters must arrange their own travel.","c 22:00 P;over 22:05 D;nbs 22:12 B;rly 22:15 B;c 22:30 D")],
+sh:SH,su:SH.slice(1).map((r,i)=>({...r,n:i+1}))};
+const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,"0");
+const f12=m=>{const h=Math.floor(m/60)%24;return(h%12||12)+":"+pad(m%60)+" "+(h<12?"AM":"PM")};
+const dur=m=>m<60?m+" min":Math.floor(m/60)+" h"+(m%60?" "+m%60+" min":"");
+function ist(){const p=Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,x.value]));return{date:`${p.year}-${p.month}-${p.day}`,min:+p.hour*60+ +p.minute,s:p.hour+":"+p.minute+":"+p.second}}
+const U=d=>{const[y,m,x]=d.split("-").map(Number);return new Date(Date.UTC(y,m-1,x))};
+const addD=(d,k)=>{const t=U(d);t.setUTCDate(t.getUTCDate()+k);return t.toISOString().slice(0,10)};
+const wdOf=d=>U(d).getUTCDay();
+const fD=d=>U(d).toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
+const dayType=(wd,hol)=>hol?"sh":wd==0?"su":wd==5?"f":wd==6?"sh":"mt";
+const routes=(dt,wd)=>D[dt].filter(r=>!r.mon||wd===1);
+function find(dt,wd,a,b,min){const out=[];for(const r of routes(dt,wd)){const st=r.st;let hit=0;for(let i=0;i<st.length&&!hit;i++){if(st[i].s!==a||st[i].k==="D"||st[i].t<min)continue;for(let j=i+1;j<st.length;j++)if(st[j].s===b&&st[j].k!=="P"){out.push({r,i,j,dep:st[i].t,arr:st[j].t});hit=1;break}}}return out.sort((x,y)=>x.dep-y.dep)}
+function plan(a,b,date,min,hol){for(let k=0;k<8;k++){const dd=addD(date,k),wd=wdOf(dd),dt=dayType(wd,hol&&k===0),res=find(dt,wd,a,b,k?0:min);if(res.length)return{k,date:dd,dt,res}}return null}
+const pairs={};for(const a in S)pairs[a]=Object.keys(S).filter(b=>a!==b&&["mt","f","sh","su"].some(dt=>find(dt,1,a,b,0).length));
+const opts=(el,list,sel)=>{el.innerHTML=list.map(([v,l])=>`<option value="${v}"${v===sel?" selected":""}>${l}</option>`).join("")};
+const fillA=(el,sel)=>opts(el,Object.keys(S).map(k=>[k,S[k]]),sel);
+const fillB=(el,a,sel)=>opts(el,pairs[a].map(k=>[k,S[k]]),sel);
+let q=null,sel=0;
+function tick(){const n=ist();$("clk").textContent=n.s;$("dt").textContent=fD(n.date)+" · IST";$("sty").textContent=DT[dayType(wdOf(n.date),false)]+" schedule";if(q)render()}
+function tl(r,i,j){return'<ol class="tl">'+r.st.slice(i,j+1).map((s,x)=>`<li class="${x==0?"b":x==j-i?"d":""}"><b>${f12(s.t)}</b> ${S[s.s]}<small>${x==0?"Boarding":x==j-i?"Destination":K[s.k]}</small></li>`).join("")+"</ol>"}
+const notes=r=>r.note?`<div><span class="tag or">Special / limited</span> ${r.note}</div>`:"";
+function render(){const n=ist(),{a,b,date,hol,pref}=q,out=$("res");
+if(date<n.date){out.innerHTML='<div class="msg rd">This date has already passed. Choose today or a later date.</div>';return}
+const live=pref==null&&date===n.date,min=pref!=null?pref:date===n.date?n.min:0;
+const pl=plan(a,b,date,min,hol);
+if(!pl){out.innerHTML='<div class="msg rd"><b>No service found</b> for this journey in the next 7 days. Please arrange alternative transport.</div>';return}
+if(sel>=Math.min(3,pl.res.length))sel=0;
+let h='<div class="card"><h2>Onward journey · '+fD(pl.date)+'</h2>';
+if(pl.k>0)h+=`<div class="msg rd">No more scheduled buses are available today for this journey. The next available service is on ${fD(pl.date)} at ${f12(pl.res[0].dep)}.</div>`;
+pl.res.slice(0,3).forEach((o,x)=>{const w=pl.k===0?o.dep-min:null;
+h+=`<div class="opt ${x==0?"up":""} ${x==sel?"sel":""}" data-i="${x}" role="button" tabindex="0" aria-label="Select bus ${x+1}"><div class="h"><div>${x==0?'<span class="tag gn">NEXT AVAILABLE BUS</span>':'<span class="tag bl">Scheduled</span>'}<b>Route ${o.r.n}</b> · ${o.r.name}</div><div>${w!=null?`<span class="tag ${x==0?"gn":"bl"}">${live&&w===0?"Departing now":"Waiting: "+dur(w)}</span>`:""}</div></div>
+<div class="big">${f12(o.dep)} → ${f12(o.arr)}</div><div>${S[a]} → ${S[b]} · Journey ${dur(o.arr-o.dep)}</div>${notes(o.r)}${x==sel?tl(o.r,o.i,o.j):""}</div>`});
+h+="</div>";
+const o=pl.res[sel],rp=plan(b,a,pl.date,o.arr,hol&&pl.k===0);
+h+=`<div class="card"><h2>Your return journey</h2>`;
+if(!rp)h+='<div class="msg rd">No return service found in the next 7 days. Please arrange alternative transport.</div>';
+else{if(rp.k>0||rp.date!==pl.date)h+=`<div class="msg rd">No same-day return service after you reach ${S[b]} (${f12(o.arr)}). The next scheduled service is on ${fD(rp.date)} at ${f12(rp.res[0].dep)}. You may need alternative transport.</div>`;
+rp.res.slice(0,3).forEach((r,x)=>{const same=rp.date===pl.date;h+=`<div class="opt ${x==0?"up":""}"><div class="h"><div>${x==0?'<span class="tag gn">NEXT RETURN BUS</span>':'<span class="tag bl">Scheduled</span>'}<b>Route ${r.r.n}</b> · ${r.r.name}</div></div><div class="big">${f12(r.dep)} → ${f12(r.arr)}</div><div>Board at ${S[b]} · arrive ${S[a]}${same?"":" · "+fD(rp.date)}</div>${same?`<div>Time available at destination: <b>${dur(r.dep-o.arr)}</b> · Total round trip: <b>${dur(r.arr-o.dep)}</b></div>`:""}${notes(r.r)}${x==0?tl(r.r,r.i,r.j):""}</div>`});
+h+='<div class="msg gy">Buses do not wait for passengers. Be at the stop before the scheduled time; if the bus is full, commuters arrange their own travel.</div>'}
+h+="</div>";out.innerHTML=h}
+$("res").addEventListener("click",e=>{const t=e.target.closest(".opt[data-i]");if(t){sel=+t.dataset.i;render()}});
+$("res").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const t=e.target.closest(".opt[data-i]");if(t){e.preventDefault();sel=+t.dataset.i;render()}}});
+function go(){const pt=$("pt").value;q={a:$("a").value,b:$("b").value,date:$("d").value||ist().date,hol:$("hol").checked,pref:pt?+pt.slice(0,2)*60+ +pt.slice(3):null};sel=0;render()}
+$("a").onchange=()=>fillB($("b"),$("a").value);
+$("go").onclick=go;
+const setRoute=(a,b)=>{$("a").value=a;fillB($("b"),a,b);go()};
+$("c2c").onclick=()=>setRoute("c","rly");$("cc").onclick=()=>setRoute("rly","c");
+$("sw").onclick=()=>{const a=$("a").value,b=$("b").value;if(pairs[b]&&pairs[b].includes(a))setRoute(b,a)};
+$("rs").onclick=()=>{q=null;$("res").innerHTML="";$("pt").value="";$("hol").checked=false;$("d").value=ist().date;fillA($("a"),"c");fillB($("b"),"c","nbs")};
+const ls={get:()=>{try{return JSON.parse(localStorage.getItem("iitr-saved")||"[]")}catch(e){return[]}},set:v=>{try{localStorage.setItem("iitr-saved",JSON.stringify(v))}catch(e){}}};
+function chips(){const v=ls.get();$("chips").innerHTML=v.map(([a,b],i)=>`<span><button class="btn" data-g="${i}">★ ${S[a]} → ${S[b]}</button><button class="btn" data-x="${i}" aria-label="Remove saved route">×</button></span>`).join("")}
+$("sv").onclick=()=>{const v=ls.get(),p=[$("a").value,$("b").value];if(!v.some(x=>x[0]===p[0]&&x[1]===p[1])){v.push(p);ls.set(v)}chips()};
+$("chips").onclick=e=>{const v=ls.get(),g=e.target.dataset.g,x=e.target.dataset.x;if(g!=null)setRoute(...v[g]);if(x!=null){v.splice(x,1);ls.set(v);chips()}};
+function sched(){const dt=$("fd").value,fr=$("fr").value,a=$("fa").value,b=$("fb").value,n=ist(),isToday=dt===dayType(wdOf(n.date),false);
+let rs=D[dt].filter(r=>(fr==="all"||String(r.n)===fr)&&(a==="all"||r.st.some(s=>s.s===a&&s.k!=="D"))&&(b==="all"||r.st.some(s=>s.s===b&&s.k!=="P"))&&(a==="all"||b==="all"||find(dt,1,a,b,0).some(o=>o.r===r)));
+$("sch").innerHTML=`<h2 style="margin:0 0 8px">${DT[dt]} schedule</h2>`+(rs.length?rs.map(r=>{const gone=isToday&&r.st[r.st.length-1].t<n.min;return`<div class="card ${gone?"done":""}"><h3>${r.n}. ${r.name} ${gone?'<span class="tag gy">Completed today</span>':'<span class="tag bl">Scheduled</span>'}</h3>${notes(r)}<table><thead><tr><th>Stop</th><th>Time</th><th>Type</th></tr></thead><tbody>${r.st.map((s,i)=>`<tr><td>${S[s.s]}</td><td class="t">${f12(s.t)}</td><td>${i==0?"Departure":i==r.st.length-1?"Arrival":K[s.k]}</td></tr>`).join("")}</tbody></table></div>`}).join(""):'<div class="msg rd">No routes match these filters.</div>')}
+function setFr(){opts($("fr"),[["all","All routes"]].concat(D[$("fd").value].map(r=>[String(r.n),"Route "+r.n+" – "+r.name])),"all")}
+$("fd").onchange=()=>{setFr();sched()};["fr","fa","fb"].forEach(i=>$(i).onchange=sched);$("pr").onclick=()=>print();
+function tab(n){$("p1").classList.toggle("hide",n!==1);$("p2").classList.toggle("hide",n!==2);$("t1").setAttribute("aria-selected",n===1);$("t2").setAttribute("aria-selected",n===2);if(n===2)sched()}
+$("t1").onclick=()=>tab(1);$("t2").onclick=()=>tab(2);
+(function init(){const n=ist();$("d").value=n.date;$("d").min=n.date;fillA($("a"),"c");fillB($("b"),"c","nbs");
+opts($("fd"),Object.keys(DT).map(k=>[k,DT[k]]),dayType(wdOf(n.date),false));setFr();
+opts($("fa"),[["all","Any"]].concat(Object.keys(S).map(k=>[k,S[k]])),"all");opts($("fb"),[["all","Any"]].concat(Object.keys(S).map(k=>[k,S[k]])),"all");
+chips();tick();setInterval(tick,1000)})();
+</script></body></html>
