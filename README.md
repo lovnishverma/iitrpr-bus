@@ -2,6 +2,10 @@
 
 **Next-bus and return-journey planner for the IIT Ropar institute bus schedule.**
 
+## Visit Website:  🚌
+
+https://www.lovnishverma.in/iitrpr-bus/
+
 Pick where you are and where you want to go. The app shows the next bus, when you arrive, and when you can get back.
 
 > **Disclaimer:** This is an independent project, not an official IIT Ropar product. Timings come from the institute's published bus schedule PDF (effective **27-07-2026**). Always confirm on the [official Institute Bus Facility page](https://www.iitrpr.ac.in/institute-bus-facility). Results are **scheduled timings, not live GPS tracking**, and seats are not guaranteed. Please carry your Institute Identity Card.
