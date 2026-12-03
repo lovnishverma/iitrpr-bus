@@ -8,8 +8,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="Indian_Institute_of_Technology_Ropar_logo.svg">
-<link rel="apple-touch-icon" href="Indian_Institute_of_Technology_Ropar_logo.svg">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <style>
 :root{
   --bg:#f1f4f9;--sf:#ffffff;--sf2:#f8fafd;--tx:#0f172a;--mu:#64748b;
@@ -86,6 +87,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
   font-size:.8rem;font-weight:600;line-height:1
 }
 .live-dot{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.28);flex-shrink:0}
+.live-dot.off{background:#fbbf24;box-shadow:0 0 0 3px rgba(251,191,36,.28)}
+.off-pill{background:rgba(251,191,36,.2);border:1px solid rgba(251,191,36,.45);color:#fde68a;border-radius:99px;padding:3px 8px;font-size:.7rem;font-weight:700}
 .icon-btn{
   width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
   background:rgba(255,255,255,.12);color:#fff;transition:transform .12s,background .15s;flex-shrink:0
@@ -376,10 +379,11 @@ ol.tl li.d:before{border-color:var(--nv);background:var(--nv)}
     </div>
     <div class="hdr-r">
       <div class="clk-pill" aria-live="off" title="Current IST time">
-        <span class="live-dot" aria-hidden="true"></span>
+        <span class="live-dot" id="netDot" aria-hidden="true"></span>
         <span class="tnum" id="clk">--:--:--</span>
         <span id="dt" class="sr-only"></span>
       </div>
+      <span class="off-pill hide" id="offTag">Offline</span>
       <button class="icon-btn" id="thm" type="button" aria-label="Toggle dark or light theme" title="Toggle theme">
         <svg id="thmIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
@@ -492,6 +496,14 @@ ol.tl li.d:before{border-color:var(--nv);background:var(--nv)}
 
   <!-- TAB 3: STOPS & INFO -->
   <section id="p3" class="hide" role="tabpanel" aria-labelledby="t3">
+    <div class="card" id="instCard">
+      <h2 style="margin:0 0 4px;font-size:1rem">Offline &amp; Installable App</h2>
+      <p id="instDesc" style="margin:0;font-size:.83rem;color:var(--mu)">Works offline once loaded. Add to your home screen for quick one-tap access.</p>
+      <div class="act-row hide" id="instRow" style="margin-top:10px">
+        <button class="btn-primary" id="instBtn" type="button">Install App</button>
+      </div>
+    </div>
+
     <div class="card">
       <h2 style="margin:0 0 4px;font-size:1rem">Authorized Bus Stops</h2>
       <p style="margin:0 0 10px;font-size:.82rem;color:var(--mu)">Tap From or To to plan a trip immediately.</p>
@@ -918,6 +930,41 @@ $("thm").onclick=()=>{
   tick();
   go();
   setInterval(tick,1000);
+
+  if(typeof window!=="undefined"){
+    const syncNet=()=>{
+      const off=typeof navigator!=="undefined"&&navigator.onLine===false;
+      $("offTag").classList.toggle("hide",!off);
+      $("netDot").classList.toggle("off",off);
+    };
+    syncNet();
+    window.addEventListener("online",()=>{syncNet();showToast("Back online")});
+    window.addEventListener("offline",()=>{syncNet();showToast("Offline · Using cached timetable")});
+
+    let deferredPrompt=null;
+    window.addEventListener("beforeinstallprompt",e=>{
+      e.preventDefault();deferredPrompt=e;
+      $("instRow").classList.toggle("hide",false);
+    });
+    $("instBtn").onclick=async()=>{
+      if(!deferredPrompt)return;
+      deferredPrompt.prompt();
+      const res=await deferredPrompt.userChoice.catch(()=>null);
+      deferredPrompt=null;
+      $("instRow").classList.toggle("hide",true);
+      if(res&&res.outcome==="accepted")showToast("App installed");
+    };
+    window.addEventListener("appinstalled",()=>{
+      deferredPrompt=null;
+      $("instRow").classList.toggle("hide",true);
+      $("instDesc").textContent="Installed on your device and ready offline.";
+      showToast("Installed on home screen");
+    });
+
+    if(typeof navigator!=="undefined"&&"serviceWorker" in navigator&&typeof location!=="undefined"&&location.protocol!=="file:"){
+      navigator.serviceWorker.register("./sw.js").catch(()=>{});
+    }
+  }
 })();
 </script>
 </body>
