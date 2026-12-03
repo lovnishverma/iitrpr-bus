@@ -1,4 +1,4 @@
-const CACHE_NAME = "iitrpr-bus-v1";
+const CACHE_NAME = "iitrpr-bus-v2";
 const PRECACHE_URLS = [
   "./",
   "./index.html",

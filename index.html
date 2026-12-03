@@ -611,7 +611,7 @@ const opts=(el,list,sel)=>{el.innerHTML=list.map(([v,l])=>`<option value="${v}"$
 const fillA=(el,sel)=>opts(el,Object.keys(S).map(k=>[k,S[k]]),sel);
 const fillB=(el,a,sel)=>{const list=pairs[a]||[];const pick=list.includes(sel)?sel:list[0];opts(el,list.map(k=>[k,S[k]]),pick)};
 
-let q=null,sel=0,rsel=0,toastT=null;
+let q=null,sel=0,rsel=0,onTl=0,retTl=0,toastT=null;
 function showToast(msg){
   const t=$("toast");if(!t)return;
   t.textContent=msg;t.classList.toggle("show",true);
@@ -685,6 +685,7 @@ function render(){
   if(!pl){out.innerHTML='<div class="msg rd"><b>No service found</b> for this journey in the next 7 days. Please arrange alternative transport.</div>';return}
   const onList=pl.res.slice(0,3);
   if(sel>=onList.length)sel=0;
+  if(onTl>=onList.length)onTl=0;
   let h=`<div class="disclaimer-mini"><span>Scheduled timings (not live GPS) · Carry Institute ID</span><button type="button" data-goinfo="1">Info</button></div>`;
   h+=`<div class="sec-hdr"><h2>Onward journey</h2><span class="sec-sub">${fDs(pl.date)} · ${DTS[pl.dt]}</span></div>`;
   if(pl.k>0)h+=`<div class="msg rd">No more buses today. Next bus is on <b>${fD(pl.date)}</b> at <b>${f12(pl.res[0].dep)}</b>.</div>`;
@@ -692,7 +693,7 @@ function render(){
     const w=pl.k===0?o.dep-min:null;
     h+=busCard(o,x,sel,{
       isNext:x===0,waitMin:w,live,fromStop:S[a],toStop:S[b],
-      showTl:x===sel,attr:`data-i="${x}"`
+      showTl:x===onTl,attr:`data-i="${x}"`
     });
   });
 
@@ -703,6 +704,7 @@ function render(){
   }else{
     const retList=rp.res.slice(0,3);
     if(rsel>=retList.length)rsel=0;
+    if(retTl>=retList.length)retTl=0;
     if(rp.k>0||rp.date!==pl.date)h+=`<div class="msg rd">No same-day return after ${f12(o.arr)}. Next bus is on <b>${fD(rp.date)}</b> at <b>${f12(rp.res[0].dep)}</b>.</div>`;
     retList.forEach((r,x)=>{
       const same=rp.date===pl.date;
@@ -711,7 +713,7 @@ function render(){
         :`<div class="stay-bar"><span class="stay-chip">Next day: ${fDs(rp.date)}</span></div>`;
       h+=busCard(r,x,rsel,{
         isNext:x===0,waitMin:null,live:false,fromStop:S[b],toStop:S[a],
-        extraHtml:extra,showTl:x===rsel,attr:`data-r="${x}"`
+        extraHtml:extra,showTl:x===retTl,attr:`data-r="${x}"`
       });
     });
     h+='<div class="msg gy">Buses do not wait for passengers. Arrive early; seats are first-come, first-served.</div>';
@@ -719,26 +721,36 @@ function render(){
   out.innerHTML=h;
 }
 
+function toggleCard(kind,idx){
+  if(kind==="i"){
+    if(sel===idx){onTl=onTl===idx?-1:idx}
+    else{sel=idx;onTl=idx;rsel=0;retTl=0}
+  }else{
+    if(rsel===idx){retTl=retTl===idx?-1:idx}
+    else{rsel=idx;retTl=idx}
+  }
+  render();
+}
 $("res").addEventListener("click",e=>{
   if(e.target.closest&&e.target.closest("[data-goinfo]")){tab(3);return}
   const t=e.target.closest&&e.target.closest(".bus-card[data-i]");
-  if(t){sel=+t.dataset.i;rsel=0;render();return}
+  if(t){toggleCard("i",+t.dataset.i);return}
   const rt=e.target.closest&&e.target.closest(".bus-card[data-r]");
-  if(rt){rsel=+rt.dataset.r;render()}
+  if(rt){toggleCard("r",+rt.dataset.r)}
 });
 $("res").addEventListener("keydown",e=>{
   if(e.key==="Enter"||e.key===" "){
     const t=e.target.closest&&e.target.closest(".bus-card[data-i]");
-    if(t){e.preventDefault();sel=+t.dataset.i;rsel=0;render();return}
+    if(t){e.preventDefault();toggleCard("i",+t.dataset.i);return}
     const rt=e.target.closest&&e.target.closest(".bus-card[data-r]");
-    if(rt){e.preventDefault();rsel=+rt.dataset.r;render()}
+    if(rt){e.preventDefault();toggleCard("r",+rt.dataset.r)}
   }
 });
 
 function go(){
   const pt=$("pt").value;
   q={a:$("a").value,b:$("b").value,date:$("d").value||ist().date,hol:$("hol").checked,pref:pt?+pt.slice(0,2)*60+ +pt.slice(3):null};
-  sel=0;rsel=0;
+  sel=0;rsel=0;onTl=0;retTl=0;
   try{localStorage.setItem("iitr-last",JSON.stringify([q.a,q.b]))}catch(e){}
   syncModeUI();
   render();
