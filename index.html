@@ -1,76 +1,553 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>IIT Ropar – Smart Bus Schedule &amp; Journey Planner</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" type="image/x-icon" href="Indian_Institute_of_Technology_Ropar_logo.svg">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IIT Ropar – Smart Bus Schedule &amp; Journey Planner</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
+<meta name="theme-color" content="#0f2b5b" id="tc">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/svg+xml" href="Indian_Institute_of_Technology_Ropar_logo.svg">
+<link rel="apple-touch-icon" href="Indian_Institute_of_Technology_Ropar_logo.svg">
 <style>
-:root{--bg:#f3f5f9;--sf:#fff;--tx:#14213d;--mu:#55627a;--nv:#12305f;--bd:#d5dbe6;--gn:#0b6b3a;--gnb:#e3f4ea;--bl:#1a4fa0;--blb:#e6eefb;--gy:#6b7280;--gyb:#eceef2;--or:#8a4a00;--orb:#fff0db;--rd:#a11d1d;--rdb:#fde8e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1524;--sf:#162036;--tx:#e8edf7;--mu:#a3afc6;--nv:#8fb2ee;--bd:#2c3a58;--gn:#7fe0a9;--gnb:#12321f;--bl:#9bbcf5;--blb:#172b4f;--gy:#b4bac6;--gyb:#222c42;--or:#ffc880;--orb:#3a2810;--rd:#ffa3a3;--rdb:#401818}}
-*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Inter,Roboto,system-ui,-apple-system,"Segoe UI",sans-serif}
-header{background:#12305f;color:#fff;padding:14px 16px}
-.w{max-width:1000px;margin:0 auto}.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-.logo{display:flex;gap:12px;align-items:center}.mark{width:52px;height:52px;background:#fff;border-radius:8px;display:grid;place-items:center;padding:4px;flex-shrink:0}
-.mark img{width:100%;height:100%;object-fit:contain;display:block}
-h1{font-size:1.1rem;margin:0}header small{opacity:.85}
-.clk{text-align:right}.clk b{font-size:1.7rem;font-variant-numeric:tabular-nums;display:block;line-height:1.1}
-.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.8rem;font-weight:600}
-main{max-width:1000px;margin:0 auto;padding:16px}
-nav{display:flex;gap:8px;margin-bottom:12px}
+:root{
+  --bg:#f1f4f9;--sf:#ffffff;--sf2:#f8fafd;--tx:#0f172a;--mu:#64748b;
+  --nv:#0f2b5b;--nvh:#1a3f7e;--ac:#2563eb;--bd:#e2e8f0;
+  --gn:#047857;--gnb:#ecfdf5;--gnc:#a7f3d0;
+  --bl:#1d4ed8;--blb:#eff6ff;--blc:#bfdbfe;
+  --gy:#475569;--gyb:#f1f5f9;
+  --or:#b45309;--orb:#fffbeb;--orc:#fde68a;
+  --rd:#b91c1c;--rdb:#fef2f2;--rdc:#fecaca;
+  --hdr:#0f2b5b;--cta:#0f2b5b;--glass:rgba(255,255,255,.92);
+  --sh:0 1px 3px rgba(15,23,42,.06),0 6px 18px rgba(15,23,42,.05);
+  --sh2:0 8px 28px rgba(15,23,42,.12);
+  --r:16px;--rs:12px
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+    --bg:#0b1120;--sf:#131c31;--sf2:#19243d;--tx:#f1f5f9;--mu:#94a3b8;
+    --nv:#60a5fa;--nvh:#93c5fd;--ac:#3b82f6;--bd:#24324d;
+    --gn:#34d399;--gnb:#064e3b66;--gnc:#065f46;
+    --bl:#93c5fd;--blb:#1e3a8a4d;--blc:#1d4ed8;
+    --gy:#94a3b8;--gyb:#1e293b;
+    --or:#fbbf24;--orb:#78350f4d;--orc:#92400e;
+    --rd:#fca5a5;--rdb:#7f1d1d4d;--rdc:#991b1b;
+    --hdr:#0f1b33;--cta:#2563eb;--glass:rgba(19,28,49,.92);
+    --sh:0 2px 10px rgba(0,0,0,.35);
+    --sh2:0 10px 30px rgba(0,0,0,.5)
+  }
+}
+:root[data-theme=dark]{
+  --bg:#0b1120;--sf:#131c31;--sf2:#19243d;--tx:#f1f5f9;--mu:#94a3b8;
+  --nv:#60a5fa;--nvh:#93c5fd;--ac:#3b82f6;--bd:#24324d;
+  --gn:#34d399;--gnb:#064e3b66;--gnc:#065f46;
+  --bl:#93c5fd;--blb:#1e3a8a4d;--blc:#1d4ed8;
+  --gy:#94a3b8;--gyb:#1e293b;
+  --or:#fbbf24;--orb:#78350f4d;--orc:#92400e;
+  --rd:#fca5a5;--rdb:#7f1d1d4d;--rdc:#991b1b;
+  --hdr:#0f1b33;--glass:rgba(19,28,49,.92);
+  --sh:0 2px 10px rgba(0,0,0,.35);
+  --sh2:0 10px 30px rgba(0,0,0,.5)
+}
+*{box-sizing:border-box}
+html{overscroll-behavior-y:contain;-webkit-text-size-adjust:100%;scroll-padding-top:70px}
+body{
+  margin:0;background:var(--bg);color:var(--tx);
+  font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,Roboto,"Segoe UI",sans-serif;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));
+  min-height:100dvh
+}
 button,select,input{font:inherit;color:var(--tx)}
-.tab,.btn{border:1px solid var(--bd);background:var(--sf);padding:8px 14px;border-radius:6px;cursor:pointer;min-height:44px}
-.tab[aria-selected=true],.btn.p{background:var(--nv);color:#fff;border-color:var(--nv)}
-:root[data-x] .x{}
-button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
-.card{background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:16px;margin-bottom:14px}
-.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-label{display:block;font-size:.85rem;font-weight:600;color:var(--mu);margin-bottom:4px}
-select,input[type=date],input[type=time]{width:100%;padding:9px;border:1px solid var(--bd);border-radius:6px;background:var(--sf);min-height:44px}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
-.notice{background:var(--blb);border-left:4px solid var(--bl);padding:10px 14px;border-radius:4px;font-size:.9rem;margin-bottom:14px}
-.opt{border:1px solid var(--bd);border-radius:8px;padding:12px;margin:8px 0;background:var(--sf);cursor:pointer}
-.opt.up{border:2px solid var(--gn);background:var(--gnb)}.opt.sel{outline:2px solid var(--nv)}
-.opt .h{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
-.big{font-size:1.3rem;font-weight:700;font-variant-numeric:tabular-nums}
-.tag{font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:4px;margin-right:4px;display:inline-block}
-.gn{background:var(--gnb);color:var(--gn)}.bl{background:var(--blb);color:var(--bl)}.gy{background:var(--gyb);color:var(--gy)}.or{background:var(--orb);color:var(--or)}.rd{background:var(--rdb);color:var(--rd)}
-.msg{padding:12px;border-radius:6px;margin:8px 0}
-ol.tl{list-style:none;margin:10px 0 0;padding:0 0 0 14px;border-left:3px solid var(--bl)}
-ol.tl li{padding:3px 0 3px 10px;position:relative}ol.tl li:before{content:"";position:absolute;left:-21px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--sf);border:3px solid var(--bl)}
-ol.tl li.b:before{border-color:var(--gn);background:var(--gn)}ol.tl li.d:before{border-color:var(--nv);background:var(--nv)}
-ol.tl small{color:var(--mu);margin-left:6px}
-table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--bd)}td.t{font-variant-numeric:tabular-nums;white-space:nowrap}
-.done{opacity:.6}.chips button{margin:0 6px 6px 0;padding:4px 10px;min-height:36px}
-h2{font-size:1.05rem;margin:0 0 8px}h3{font-size:1rem;margin:12px 0 4px}
-footer{max-width:1000px;margin:0 auto;padding:0 16px 24px;color:var(--mu);font-size:.85rem}
-.hide{display:none}
-@media print{header .clk,nav,.noprint,.notice~.noprint{display:none!important}body{background:#fff;color:#000}.card{break-inside:avoid;border-color:#999}}
-</style></head><body>
-<header><div class="w top"><div class="logo"><div class="mark" aria-hidden="true"><img src="Indian_Institute_of_Technology_Ropar_logo.svg" alt="" width="40" height="40"></div><div><h1>IIT Ropar – Smart Bus Schedule &amp; Journey Planner</h1><small>Indian Institute of Technology Ropar, Rupnagar, Punjab</small></div></div>
-<div class="clk" aria-live="off"><b id="clk">--:--:--</b><span id="dt"></span><br><span class="pill" id="sty" style="background:#fff;color:#12305f"></span></div></div></header>
+button{cursor:pointer;border:0;background:none;padding:0;-webkit-appearance:none;appearance:none}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.hide{display:none!important}
+.tnum{font-variant-numeric:tabular-nums}
+
+/* Sticky App Header */
+.app-hdr{
+  position:sticky;top:0;z-index:40;background:var(--hdr);color:#fff;
+  padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;
+  box-shadow:0 2px 12px rgba(0,0,0,.18)
+}
+.hdr-in{max-width:640px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{width:38px;height:38px;border-radius:11px;background:#fff;padding:4px;display:grid;place-items:center;flex-shrink:0;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.mark img{width:100%;height:100%;object-fit:contain;display:block}
+.brand-txt{min-width:0}
+.brand-txt h1{margin:0;font-size:1rem;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-sub{font-size:.73rem;opacity:.86;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr-r{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.clk-pill{
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);
+  border-radius:99px;padding:5px 10px;display:flex;align-items:center;gap:6px;
+  font-size:.8rem;font-weight:600;line-height:1
+}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.28);flex-shrink:0}
+.icon-btn{
+  width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+  background:rgba(255,255,255,.12);color:#fff;transition:transform .12s,background .15s;flex-shrink:0
+}
+.icon-btn:active{transform:scale(.93);background:rgba(255,255,255,.22)}
+.icon-btn svg{width:19px;height:19px;display:block}
+
+/* Main App Container */
+main{max-width:640px;margin:0 auto;padding:12px 14px 20px}
+
+/* Quick Horizontal Chips */
+.strip{
+  display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px 4px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch
+}
+.strip::-webkit-scrollbar{display:none}
+.qchip{
+  flex-shrink:0;display:inline-flex;align-items:center;gap:6px;
+  background:var(--sf);border:1px solid var(--bd);color:var(--tx);
+  padding:8px 13px;border-radius:99px;font-size:.82rem;font-weight:600;
+  min-height:38px;box-shadow:0 1px 2px rgba(15,23,42,.04);transition:transform .12s,border-color .15s,background .15s
+}
+.qchip:active{transform:scale(.96)}
+.qchip.star{background:var(--blb);border-color:var(--blc);color:var(--bl);padding-right:6px}
+.qchip-x{
+  width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;
+  font-size:.95rem;line-height:1;color:var(--mu);background:rgba(128,128,128,.12);margin-left:2px
+}
+.qchip-x:active{transform:scale(.9)}
+
+/* Cards */
+.card{
+  background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);
+  padding:14px;margin-bottom:14px;box-shadow:var(--sh)
+}
+.sec-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 2px 10px}
+.sec-hdr h2{margin:0;font-size:1rem;font-weight:700;letter-spacing:-.01em}
+.sec-sub{font-size:.8rem;color:var(--mu);font-weight:500}
+
+/* Connected Route Picker */
+.route-box{
+  position:relative;display:flex;align-items:stretch;gap:10px;
+  background:var(--sf2);border:1px solid var(--bd);border-radius:14px;padding:6px 12px
+}
+.rail{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:18px 0;width:14px;flex-shrink:0}
+.dot-from{width:10px;height:10px;border-radius:50%;border:2.5px solid var(--gn);background:var(--sf)}
+.rail-line{flex:1;width:2px;margin:4px 0;background:repeating-linear-gradient(to bottom,var(--bd) 0 4px,transparent 4px 8px)}
+.dot-to{width:10px;height:10px;border-radius:3px;background:var(--nv)}
+.stops-col{flex:1;min-width:0}
+.stop-row{padding:6px 38px 6px 0}
+.stop-row+.stop-row{border-top:1px solid var(--bd)}
+.stop-lbl{display:block;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mu);margin-bottom:1px}
+.stop-sel{
+  width:100%;border:0;background:transparent;padding:2px 22px 2px 0;
+  font-size:.98rem;font-weight:600;color:var(--tx);min-height:34px;cursor:pointer;
+  text-overflow:ellipsis
+}
+.swap-fab{
+  position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  width:40px;height:40px;border-radius:50%;background:var(--sf);
+  border:1px solid var(--bd);box-shadow:var(--sh);
+  display:grid;place-items:center;color:var(--nv);transition:transform .2s
+}
+.swap-fab:active{transform:translateY(-50%) scale(.9) rotate(180deg)}
+.swap-fab svg{width:18px;height:18px}
+
+/* Planner Controls Row */
+.ctrl-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.pill-btn{
+  display:inline-flex;align-items:center;gap:6px;padding:7px 12px;min-height:38px;
+  border-radius:99px;border:1px solid var(--bd);background:var(--sf2);
+  font-size:.82rem;font-weight:600;color:var(--tx);transition:transform .12s,background .15s,border-color .15s
+}
+.pill-btn:active{transform:scale(.96)}
+.pill-btn.on{background:var(--blb);border-color:var(--blc);color:var(--bl)}
+.pill-btn.hol-on{background:var(--orb);border-color:var(--orc);color:var(--or)}
+.pill-btn svg{width:15px;height:15px;flex-shrink:0}
+.drawer{
+  margin-top:10px;padding:12px;border-radius:12px;background:var(--sf2);border:1px solid var(--bd);
+  display:grid;gap:10px;grid-template-columns:1fr 1fr
+}
+@media(max-width:420px){.drawer{grid-template-columns:1fr}}
+.fld label{display:block;font-size:.75rem;font-weight:700;color:var(--mu);margin-bottom:4px;text-transform:uppercase;letter-spacing:.03em}
+.fld input,.fld select{
+  width:100%;min-height:42px;padding:8px 10px;border-radius:10px;
+  border:1px solid var(--bd);background:var(--sf);color:var(--tx);font-size:.92rem
+}
+.drawer-ft{grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px}
+
+/* Action Buttons */
+.act-row{display:flex;gap:8px;margin-top:12px}
+.btn-primary{
+  flex:1;min-height:48px;border-radius:14px;background:var(--cta);color:#fff;
+  font-weight:700;font-size:.98rem;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  box-shadow:0 4px 14px rgba(37,99,235,.28);transition:transform .12s,opacity .15s
+}
+.btn-primary:active{transform:scale(.98)}
+.btn-sec{
+  min-height:48px;padding:0 14px;border-radius:14px;border:1px solid var(--bd);background:var(--sf2);
+  font-weight:600;font-size:.86rem;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  transition:transform .12s
+}
+.btn-sec:active{transform:scale(.96)}
+.btn-sec.saved{background:var(--blb);border-color:var(--blc);color:var(--bl)}
+
+/* Transit Result Cards */
+.disclaimer-mini{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:var(--blb);color:var(--bl);border-radius:12px;padding:9px 12px;
+  font-size:.79rem;font-weight:500;margin-bottom:10px
+}
+.disclaimer-mini button{color:var(--bl);font-weight:700;text-decoration:underline;flex-shrink:0;font-size:.79rem}
+.bus-card{
+  background:var(--sf);border:1.5px solid var(--bd);border-radius:var(--r);
+  padding:14px;margin-bottom:10px;box-shadow:var(--sh);cursor:pointer;
+  transition:transform .12s,border-color .15s,box-shadow .15s;position:relative
+}
+.bus-card:active{transform:scale(.99)}
+.bus-card.up{border-color:var(--gnc);background:linear-gradient(180deg,var(--gnb) 0%,var(--sf) 56%)}
+.bus-card.sel{border-color:var(--ac);box-shadow:0 0 0 3px rgba(37,99,235,.15),var(--sh)}
+.bus-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:10px}
+.bus-route{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:.84rem;font-weight:600}
+.rbadge{
+  display:inline-flex;align-items:center;padding:3px 8px;border-radius:8px;
+  font-size:.75rem;font-weight:800;letter-spacing:.02em
+}
+.rbadge.gn{background:var(--gn);color:#fff}
+.rbadge.bl{background:var(--blb);color:var(--bl)}
+.wait-pill{
+  flex-shrink:0;font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:99px;
+  font-variant-numeric:tabular-nums
+}
+.wait-pill.gn{background:var(--gnb);color:var(--gn);border:1px solid var(--gnc)}
+.wait-pill.bl{background:var(--blb);color:var(--bl);border:1px solid var(--blc)}
+.wait-pill.now{background:var(--gn);color:#fff}
+
+.bus-times{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 8px}
+.tm-col{min-width:0}
+.tm-big{font-size:1.38rem;font-weight:800;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+.tm-stop{font-size:.78rem;color:var(--mu);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px}
+.tm-mid{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:64px}
+.tm-dur{font-size:.74rem;font-weight:700;color:var(--mu);background:var(--gyb);padding:2px 8px;border-radius:99px;white-space:nowrap}
+.tm-track{width:100%;height:2px;background:var(--bd);position:relative;border-radius:2px}
+.tm-track:after{content:"";position:absolute;right:0;top:-3px;width:8px;height:8px;border-top:2px solid var(--mu);border-right:2px solid var(--mu);transform:rotate(45deg)}
+.bus-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--bd);font-size:.78rem;color:var(--mu)}
+.stay-bar{
+  display:flex;flex-wrap:wrap;gap:6px;margin-top:8px
+}
+.stay-chip{
+  font-size:.76rem;font-weight:600;padding:4px 9px;border-radius:8px;
+  background:var(--sf2);border:1px solid var(--bd);color:var(--tx)
+}
+.note-box{
+  margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--orb);
+  border:1px solid var(--orc);color:var(--or);font-size:.8rem;line-height:1.35
+}
+.msg{padding:12px 14px;border-radius:12px;margin:10px 0;font-size:.88rem;line-height:1.45}
+.msg.rd{background:var(--rdb);color:var(--rd);border:1px solid var(--rdc)}
+.msg.gy{background:var(--gyb);color:var(--gy)}
+
+/* Timeline */
+ol.tl{list-style:none;margin:12px 0 2px;padding:4px 0 0 18px;border-left:2.5px solid var(--blc)}
+ol.tl li{padding:5px 0 5px 12px;position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+ol.tl li:before{
+  content:"";position:absolute;left:-24px;top:11px;width:9px;height:9px;border-radius:50%;
+  background:var(--sf);border:2.5px solid var(--bl)
+}
+ol.tl li.b:before{border-color:var(--gn);background:var(--gn)}
+ol.tl li.d:before{border-color:var(--nv);background:var(--nv)}
+.tl-main{font-size:.86rem}
+.tl-main b{font-variant-numeric:tabular-nums;margin-right:6px}
+.tl-role{font-size:.74rem;color:var(--mu);white-space:nowrap}
+
+/* Timetable Tab */
+.seg{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
+  background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:4px;margin-bottom:12px;box-shadow:var(--sh)
+}
+.seg button{
+  min-height:40px;border-radius:10px;font-size:.8rem;font-weight:700;color:var(--mu);
+  padding:6px 4px;display:flex;align-items:center;justify-content:center;gap:4px;transition:all .15s
+}
+.seg button[aria-pressed=true]{background:var(--hdr);color:#fff;box-shadow:0 2px 6px rgba(15,43,91,.25)}
+.seg .tdot{width:6px;height:6px;border-radius:50%;background:#34d399;flex-shrink:0}
+.fgrid{display:grid;gap:10px;grid-template-columns:repeat(3,1fr)}
+@media(max-width:560px){.fgrid{grid-template-columns:1fr}}
+.sched-card{
+  background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);
+  padding:14px;margin-bottom:12px;box-shadow:var(--sh)
+}
+.sched-card.done{opacity:.62}
+.sched-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:6px}
+.sched-top h3{margin:0;font-size:.95rem;font-weight:700;line-height:1.3}
+.tag{font-size:.72rem;font-weight:700;padding:3px 8px;border-radius:99px;display:inline-block;white-space:nowrap}
+.gn{background:var(--gnb);color:var(--gn)}.bl{background:var(--blb);color:var(--bl)}
+.gy{background:var(--gyb);color:var(--gy)}.or{background:var(--orb);color:var(--or)}.rd{background:var(--rdb);color:var(--rd)}
+.sched-meta{font-size:.8rem;color:var(--mu);margin-bottom:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.stop-list{border-top:1px solid var(--bd);padding-top:6px}
+.stop-item{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:7px 2px;border-bottom:1px dashed var(--bd);font-size:.86rem
+}
+.stop-item:last-child{border-bottom:0;padding-bottom:2px}
+.stop-l{display:flex;align-items:center;gap:9px;min-width:0}
+.sdot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.sdot.P{background:var(--gn)}.sdot.D{background:var(--or)}.sdot.B{background:var(--ac)}
+.sname{font-weight:600;line-height:1.25}
+.srole{font-size:.73rem;color:var(--mu)}
+.stime{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Stops & Info Tab */
+.dir-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 0;border-bottom:1px solid var(--bd)
+}
+.dir-row:last-child{border-bottom:0;padding-bottom:0}
+.dir-acts{display:flex;gap:6px;flex-shrink:0}
+.mini-btn{
+  padding:6px 10px;min-height:34px;border-radius:8px;font-size:.78rem;font-weight:700;
+  border:1px solid var(--bd);background:var(--sf2);color:var(--tx)
+}
+.mini-btn:active{transform:scale(.95)}
+.info-list{margin:0;padding-left:18px;font-size:.88rem;line-height:1.55;color:var(--tx)}
+.info-list li{margin-bottom:6px}
+.ext-link{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 14px;border-radius:12px;background:var(--blb);color:var(--bl);
+  text-decoration:none;font-weight:700;font-size:.9rem;margin-top:8px
+}
+
+/* Bottom Navigation Bar */
+.bnav{
+  position:fixed;bottom:0;left:0;right:0;z-index:50;
+  background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-top:1px solid var(--bd);
+  padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));
+  display:grid;grid-template-columns:repeat(3,1fr);gap:4px
+}
+@media(min-width:768px){
+  .bnav{
+    left:50%;transform:translateX(-50%);bottom:14px;max-width:440px;
+    border:1px solid var(--bd);border-radius:20px;box-shadow:var(--sh2);padding:6px
+  }
+  body{padding-bottom:96px}
+}
+.btab{
+  min-height:50px;border-radius:12px;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:3px;color:var(--mu);font-size:.73rem;font-weight:700;
+  transition:color .15s,background .15s,transform .1s
+}
+.btab:active{transform:scale(.95)}
+.btab svg{width:21px;height:21px}
+.btab[aria-selected=true]{color:var(--nv);background:var(--blb)}
+
+/* Toast Notification */
+.toast{
+  position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom,0px));
+  transform:translateX(-50%) translateY(16px);opacity:0;pointer-events:none;
+  background:#0f172a;color:#fff;padding:10px 16px;border-radius:99px;
+  font-size:.84rem;font-weight:600;box-shadow:var(--sh2);z-index:60;
+  transition:opacity .2s,transform .2s;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Print */
+@media print{
+  .app-hdr,.bnav,.noprint,.strip,.toast{display:none!important}
+  body{background:#fff;color:#000;padding:0}
+  main{max-width:none;padding:0}
+  .sched-card{break-inside:avoid;box-shadow:none;border-color:#999}
+  #p1,#p3{display:none!important}
+  #p2{display:block!important}
+}
+</style>
+</head>
+<body>
+
+<header class="app-hdr">
+  <div class="hdr-in">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">
+        <img src="Indian_Institute_of_Technology_Ropar_logo.svg" alt="" width="30" height="30">
+      </div>
+      <div class="brand-txt">
+        <h1>IIT Ropar Bus</h1>
+        <div class="brand-sub"><span id="sty">Loading…</span></div>
+      </div>
+    </div>
+    <div class="hdr-r">
+      <div class="clk-pill" aria-live="off" title="Current IST time">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span class="tnum" id="clk">--:--:--</span>
+        <span id="dt" class="sr-only"></span>
+      </div>
+      <button class="icon-btn" id="thm" type="button" aria-label="Toggle dark or light theme" title="Toggle theme">
+        <svg id="thmIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
 <main>
-<div class="notice">Bus timings are based on the official IIT Ropar timetable (effective 27-07-2026). Actual timings may vary due to operational conditions. Please carry your IIT Ropar Institute Identity Card. Results are <b>scheduled timings, not live GPS tracking</b>, and seats are not guaranteed.</div>
-<nav role="tablist"><button class="tab" role="tab" id="t1" aria-selected="true">Journey Planner</button><button class="tab" role="tab" id="t2" aria-selected="false">Full Bus Schedule</button></nav>
-<section id="p1">
-<div class="card"><h2>Plan your journey</h2>
-<div class="row" style="margin:0 0 10px"><button class="btn" id="c2c">Campus → City</button><button class="btn" id="cc">City → Campus</button></div>
-<div class="g"><div><label for="a">From (boarding point)</label><select id="a"></select></div><div><label for="b">To (destination)</label><select id="b"></select></div>
-<div><label for="d">Date</label><input type="date" id="d"></div><div><label for="pt">Depart after (optional)</label><input type="time" id="pt"></div></div>
-<div class="row"><label style="margin:0"><input type="checkbox" id="hol"> Institute holiday (use Saturday/Holiday schedule)</label></div>
-<div class="row"><button class="btn p" id="go">Search Buses</button><button class="btn" id="sw">⇄ Swap</button><button class="btn" id="sv">☆ Save route</button><button class="btn" id="rs">Reset</button></div>
-<div class="chips" id="chips" style="margin-top:10px"></div></div>
-<div id="res" aria-live="polite"></div></section>
-<section id="p2" class="hide">
-<div class="card noprint"><h2>Full Bus Schedule</h2><div class="g">
-<div><label for="fd">Day</label><select id="fd"></select></div><div><label for="fr">Route</label><select id="fr"></select></div>
-<div><label for="fa">Boarding point</label><select id="fa"></select></div><div><label for="fb">Destination</label><select id="fb"></select></div></div>
-<div class="row"><button class="btn" id="pr">Print timetable</button></div></div>
-<div id="sch"></div></section>
+  <!-- TAB 1: PLANNER -->
+  <section id="p1" role="tabpanel" aria-labelledby="t1">
+    <div class="strip" aria-label="Quick routes">
+      <button class="qchip" id="c2c" type="button">Campus → Railway</button>
+      <button class="qchip" id="cc" type="button">Railway → Campus</button>
+      <button class="qchip" id="c2b" type="button">Campus → Bela Chowk</button>
+      <button class="qchip" id="b2c" type="button">Bela Chowk → Campus</button>
+      <span id="chips" style="display:contents"></span>
+    </div>
+
+    <div class="card">
+      <div class="route-box">
+        <div class="rail" aria-hidden="true">
+          <span class="dot-from"></span>
+          <span class="rail-line"></span>
+          <span class="dot-to"></span>
+        </div>
+        <div class="stops-col">
+          <div class="stop-row">
+            <label class="stop-lbl" for="a">From (boarding)</label>
+            <select class="stop-sel" id="a"></select>
+          </div>
+          <div class="stop-row">
+            <label class="stop-lbl" for="b">To (destination)</label>
+            <select class="stop-sel" id="b"></select>
+          </div>
+        </div>
+        <button class="swap-fab" id="sw" type="button" aria-label="Swap boarding point and destination" title="Swap stops">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16V4m0 0L3 8m4-4 4 4M17 8v12m0 0 4-4m-4 4-4-4"/></svg>
+        </button>
+      </div>
+
+      <div class="ctrl-bar">
+        <button class="pill-btn on" id="modeBtn" type="button" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span id="modeTxt">Leave now</span>
+        </button>
+        <label class="pill-btn" id="holLbl" for="hol">
+          <input type="checkbox" id="hol" class="sr-only">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Holiday</span>
+        </label>
+        <button class="pill-btn" id="sv" type="button" aria-label="Save this route">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span id="svTxt">Save</span>
+        </button>
+      </div>
+
+      <div class="drawer hide" id="timeDrawer">
+        <div class="fld">
+          <label for="d">Date</label>
+          <input type="date" id="d">
+        </div>
+        <div class="fld">
+          <label for="pt">Depart after</label>
+          <input type="time" id="pt">
+        </div>
+        <div class="drawer-ft">
+          <button class="mini-btn" id="nowBtn" type="button">Use current time</button>
+        </div>
+      </div>
+
+      <div class="act-row">
+        <button class="btn-primary" id="go" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          Find Buses
+        </button>
+        <button class="btn-sec" id="rs" type="button" aria-label="Reset planner" title="Reset">Reset</button>
+      </div>
+    </div>
+
+    <div id="res" aria-live="polite"></div>
+  </section>
+
+  <!-- TAB 2: TIMETABLE -->
+  <section id="p2" class="hide" role="tabpanel" aria-labelledby="t2">
+    <div class="seg noprint" id="dayPills" role="group" aria-label="Schedule day type">
+      <button type="button" data-dt="mt" aria-pressed="true">Mon–Thu</button>
+      <button type="button" data-dt="f" aria-pressed="false">Friday</button>
+      <button type="button" data-dt="sh" aria-pressed="false">Sat / Hol</button>
+      <button type="button" data-dt="su" aria-pressed="false">Sunday</button>
+    </div>
+    <select id="fd" class="hide" aria-hidden="true"></select>
+
+    <div class="card noprint">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px">
+        <strong style="font-size:.94rem">Filter Timetable</strong>
+        <div style="display:flex;gap:6px">
+          <button class="mini-btn" id="clrF" type="button">Clear</button>
+          <button class="mini-btn" id="pr" type="button">Print</button>
+        </div>
+      </div>
+      <div class="fgrid">
+        <div class="fld"><label for="fr">Route</label><select id="fr"></select></div>
+        <div class="fld"><label for="fa">Boarding</label><select id="fa"></select></div>
+        <div class="fld"><label for="fb">Destination</label><select id="fb"></select></div>
+      </div>
+    </div>
+
+    <div id="sch"></div>
+  </section>
+
+  <!-- TAB 3: STOPS & INFO -->
+  <section id="p3" class="hide" role="tabpanel" aria-labelledby="t3">
+    <div class="card">
+      <h2 style="margin:0 0 4px;font-size:1rem">Authorized Bus Stops</h2>
+      <p style="margin:0 0 10px;font-size:.82rem;color:var(--mu)">Tap From or To to plan a trip immediately.</p>
+      <div id="stopsDir"></div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin:0 0 8px;font-size:1rem">Timetable Rules &amp; Disclaimer</h2>
+      <ul class="info-list">
+        <li>Timings are from the official IIT Ropar timetable (effective <strong>27-07-2026</strong>).</li>
+        <li>Results show <strong>scheduled timings, not live GPS tracking</strong>. Actual timings may vary due to traffic or operational conditions.</li>
+        <li>Please carry your <strong>IIT Ropar Institute Identity Card</strong>. Seats are first-come, first-served and not guaranteed.</li>
+        <li>Buses run point-to-point at authorized stops only and do not wait for passengers.</li>
+        <li>For grievances, contact the Facilities Section — please do not argue with drivers.</li>
+      </ul>
+      <a class="ext-link" href="https://www.iitrpr.ac.in/institute-bus-facility" target="_blank" rel="noopener">
+        <span>Official Institute Bus Facility Page</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <div class="card">
+      <h2 style="margin:0 0 8px;font-size:1rem">Known PDF Notes</h2>
+      <ul class="info-list">
+        <li><strong>Sat/Holiday Route 2 &amp; Sunday Route 1:</strong> 10:48, 10:50 and 10:58 are printed as "PM" in the PDF; treated here as AM by sequence.</li>
+        <li><strong>Friday Route 8:</strong> PDF lists 7 times for 6 stop labels; 19:45 is assumed to be the Surjit Hospital pick-up.</li>
+        <li><strong>Mon–Thu Route 1:</strong> Runs Mondays only; railway station pickup is 10 min after train arrival (or later).</li>
+      </ul>
+      <p style="margin:10px 0 0;font-size:.8rem;color:var(--mu)">Privacy: No personal data or analytics are collected. Saved routes and theme settings stay in your browser.</p>
+    </div>
+  </section>
 </main>
-<footer>Source: official IIT Ropar bus schedule PDF (w.e.f. 27-07-2026). Always confirm on the <a href="https://www.iitrpr.ac.in/institute-bus-facility" rel="noopener">official Institute Bus Facility page</a>. Buses run point-to-point at authorized stops only. For grievances, contact the Facilities Section — do not argue with drivers. No personal data is collected; saved routes stay in your browser.</footer>
+
+<nav class="bnav" role="tablist" aria-label="App navigation">
+  <button class="btab" role="tab" id="t1" aria-selected="true" aria-controls="p1" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+    <span>Plan</span>
+  </button>
+  <button class="btab" role="tab" id="t2" aria-selected="false" aria-controls="p2" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    <span>Timetable</span>
+  </button>
+  <button class="btab" role="tab" id="t3" aria-selected="false" aria-controls="p3" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    <span>Stops &amp; Info</span>
+  </button>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
 const S={c:"Main Campus",nbs:"New Bus Stand",rly:"Old Bus Stand / Railway Station",pol:"Police Lines",surjit:"Surjit Hospital Light Point",over:"Overbridge",bela:"Bela Chowk",gs:"GS Resort (Near HMT)",ogs:"Opposite GS Resort (Near HMT)"};
+const SN={c:"Campus",nbs:"New Stand",rly:"Railway",pol:"Police Lines",surjit:"Surjit Hosp",over:"Overbridge",bela:"Bela Chowk",gs:"GS Resort",ogs:"Opp. GS"};
 const K={P:"Pick-up",D:"Drop-off",B:"Pick-up / drop-off"};
 const DT={mt:"Monday–Thursday",f:"Friday",sh:"Saturday & Institute Holidays",su:"Sunday"};
+const DTS={mt:"Mon–Thu",f:"Friday",sh:"Sat / Hol",su:"Sunday"};
 const WD=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 const P=s=>s.split(";").map(x=>{const[a,b,c]=x.trim().split(" ");return{s:a,t:+b.slice(0,2)*60+ +b.slice(3),k:c}});
 const R=(n,name,note,s)=>({n,name,note,mon:/Monday/.test(note),st:P(s)});
@@ -102,6 +579,7 @@ R(7,BE,"","c 18:15 P;surjit 18:25 D;gs 18:27 D;bela 18:29 D;bela 19:15 P;ogs 19:
 R(8,RT,"PDF lists 7 times for 6 stop labels; the 19:45 stop (Surjit Hospital pick-up) is assumed. Please verify with Facilities.","c 19:10 P;surjit 19:20 D;pol 19:30 D;bela 19:40 P;ogs 19:43 P;surjit 19:45 P;c 19:53 D"),
 R(9,RT,"First come, first served; if seats are full, commuters must arrange their own travel.","c 22:00 P;over 22:05 D;nbs 22:12 B;rly 22:15 B;c 22:30 D")],
 sh:SH,su:SH.slice(1).map((r,i)=>({...r,n:i+1}))};
+
 const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,"0");
 const f12=m=>{const h=Math.floor(m/60)%24;return(h%12||12)+":"+pad(m%60)+" "+(h<12?"AM":"PM")};
 const dur=m=>m<60?m+" min":Math.floor(m/60)+" h"+(m%60?" "+m%60+" min":"");
@@ -110,59 +588,337 @@ const U=d=>{const[y,m,x]=d.split("-").map(Number);return new Date(Date.UTC(y,m-1
 const addD=(d,k)=>{const t=U(d);t.setUTCDate(t.getUTCDate()+k);return t.toISOString().slice(0,10)};
 const wdOf=d=>U(d).getUTCDay();
 const fD=d=>U(d).toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
+const fDs=d=>U(d).toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"});
 const dayType=(wd,hol)=>hol?"sh":wd==0?"su":wd==5?"f":wd==6?"sh":"mt";
 const routes=(dt,wd)=>D[dt].filter(r=>!r.mon||wd===1);
 function find(dt,wd,a,b,min){const out=[];for(const r of routes(dt,wd)){const st=r.st;let hit=0;for(let i=0;i<st.length&&!hit;i++){if(st[i].s!==a||st[i].k==="D"||st[i].t<min)continue;for(let j=i+1;j<st.length;j++)if(st[j].s===b&&st[j].k!=="P"){out.push({r,i,j,dep:st[i].t,arr:st[j].t});hit=1;break}}}return out.sort((x,y)=>x.dep-y.dep)}
 function plan(a,b,date,min,hol){for(let k=0;k<8;k++){const dd=addD(date,k),wd=wdOf(dd),dt=dayType(wd,hol&&k===0),res=find(dt,wd,a,b,k?0:min);if(res.length)return{k,date:dd,dt,res}}return null}
 const pairs={};for(const a in S)pairs[a]=Object.keys(S).filter(b=>a!==b&&["mt","f","sh","su"].some(dt=>find(dt,1,a,b,0).length));
-const opts=(el,list,sel)=>{el.innerHTML=list.map(([v,l])=>`<option value="${v}"${v===sel?" selected":""}>${l}</option>`).join("")};
+
+const opts=(el,list,sel)=>{el.innerHTML=list.map(([v,l])=>`<option value="${v}"${v===sel?" selected":""}>${l}</option>`).join("");if(sel!=null)el.value=sel};
 const fillA=(el,sel)=>opts(el,Object.keys(S).map(k=>[k,S[k]]),sel);
-const fillB=(el,a,sel)=>opts(el,pairs[a].map(k=>[k,S[k]]),sel);
-let q=null,sel=0;
-function tick(){const n=ist();$("clk").textContent=n.s;$("dt").textContent=fD(n.date)+" · IST";$("sty").textContent=DT[dayType(wdOf(n.date),false)]+" schedule";if(q)render()}
-function tl(r,i,j){return'<ol class="tl">'+r.st.slice(i,j+1).map((s,x)=>`<li class="${x==0?"b":x==j-i?"d":""}"><b>${f12(s.t)}</b> ${S[s.s]}<small>${x==0?"Boarding":x==j-i?"Destination":K[s.k]}</small></li>`).join("")+"</ol>"}
-const notes=r=>r.note?`<div><span class="tag or">Special / limited</span> ${r.note}</div>`:"";
-function render(){const n=ist(),{a,b,date,hol,pref}=q,out=$("res");
-if(date<n.date){out.innerHTML='<div class="msg rd">This date has already passed. Choose today or a later date.</div>';return}
-const live=pref==null&&date===n.date,min=pref!=null?pref:date===n.date?n.min:0;
-const pl=plan(a,b,date,min,hol);
-if(!pl){out.innerHTML='<div class="msg rd"><b>No service found</b> for this journey in the next 7 days. Please arrange alternative transport.</div>';return}
-if(sel>=Math.min(3,pl.res.length))sel=0;
-let h='<div class="card"><h2>Onward journey · '+fD(pl.date)+'</h2>';
-if(pl.k>0)h+=`<div class="msg rd">No more scheduled buses are available today for this journey. The next available service is on ${fD(pl.date)} at ${f12(pl.res[0].dep)}.</div>`;
-pl.res.slice(0,3).forEach((o,x)=>{const w=pl.k===0?o.dep-min:null;
-h+=`<div class="opt ${x==0?"up":""} ${x==sel?"sel":""}" data-i="${x}" role="button" tabindex="0" aria-label="Select bus ${x+1}"><div class="h"><div>${x==0?'<span class="tag gn">NEXT AVAILABLE BUS</span>':'<span class="tag bl">Scheduled</span>'}<b>Route ${o.r.n}</b> · ${o.r.name}</div><div>${w!=null?`<span class="tag ${x==0?"gn":"bl"}">${live&&w===0?"Departing now":"Waiting: "+dur(w)}</span>`:""}</div></div>
-<div class="big">${f12(o.dep)} → ${f12(o.arr)}</div><div>${S[a]} → ${S[b]} · Journey ${dur(o.arr-o.dep)}</div>${notes(o.r)}${x==sel?tl(o.r,o.i,o.j):""}</div>`});
-h+="</div>";
-const o=pl.res[sel],rp=plan(b,a,pl.date,o.arr,hol&&pl.k===0);
-h+=`<div class="card"><h2>Your return journey</h2>`;
-if(!rp)h+='<div class="msg rd">No return service found in the next 7 days. Please arrange alternative transport.</div>';
-else{if(rp.k>0||rp.date!==pl.date)h+=`<div class="msg rd">No same-day return service after you reach ${S[b]} (${f12(o.arr)}). The next scheduled service is on ${fD(rp.date)} at ${f12(rp.res[0].dep)}. You may need alternative transport.</div>`;
-rp.res.slice(0,3).forEach((r,x)=>{const same=rp.date===pl.date;h+=`<div class="opt ${x==0?"up":""}"><div class="h"><div>${x==0?'<span class="tag gn">NEXT RETURN BUS</span>':'<span class="tag bl">Scheduled</span>'}<b>Route ${r.r.n}</b> · ${r.r.name}</div></div><div class="big">${f12(r.dep)} → ${f12(r.arr)}</div><div>Board at ${S[b]} · arrive ${S[a]}${same?"":" · "+fD(rp.date)}</div>${same?`<div>Time available at destination: <b>${dur(r.dep-o.arr)}</b> · Total round trip: <b>${dur(r.arr-o.dep)}</b></div>`:""}${notes(r.r)}${x==0?tl(r.r,r.i,r.j):""}</div>`});
-h+='<div class="msg gy">Buses do not wait for passengers. Be at the stop before the scheduled time; if the bus is full, commuters arrange their own travel.</div>'}
-h+="</div>";out.innerHTML=h}
-$("res").addEventListener("click",e=>{const t=e.target.closest(".opt[data-i]");if(t){sel=+t.dataset.i;render()}});
-$("res").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const t=e.target.closest(".opt[data-i]");if(t){e.preventDefault();sel=+t.dataset.i;render()}}});
-function go(){const pt=$("pt").value;q={a:$("a").value,b:$("b").value,date:$("d").value||ist().date,hol:$("hol").checked,pref:pt?+pt.slice(0,2)*60+ +pt.slice(3):null};sel=0;render()}
-$("a").onchange=()=>fillB($("b"),$("a").value);
+const fillB=(el,a,sel)=>{const list=pairs[a]||[];const pick=list.includes(sel)?sel:list[0];opts(el,list.map(k=>[k,S[k]]),pick)};
+
+let q=null,sel=0,rsel=0,toastT=null;
+function showToast(msg){
+  const t=$("toast");if(!t)return;
+  t.textContent=msg;t.classList.toggle("show",true);
+  if(typeof setTimeout==="function"){if(toastT)clearTimeout(toastT);toastT=setTimeout(()=>t.classList.toggle("show",false),2200)}
+}
+function syncModeUI(){
+  const n=ist(),d=$("d").value||n.date,pt=$("pt").value,hol=$("hol").checked;
+  const custom=(d!==n.date)||!!pt;
+  $("modeBtn").classList.toggle("on",true);
+  $("modeTxt").textContent=custom?`${d===n.date?"Today":fDs(d)}${pt?" · "+f12(+pt.slice(0,2)*60+ +pt.slice(3)):""}`:"Leave now";
+  $("holLbl").classList.toggle("hol-on",hol);
+  const v=ls.get(),a=$("a").value,b=$("b").value;
+  const isSaved=v.some(x=>x[0]===a&&x[1]===b);
+  $("sv").classList.toggle("on",isSaved);
+  $("svTxt").textContent=isSaved?"Saved":"Save";
+}
+function tick(){
+  const n=ist();
+  $("clk").textContent=n.s;
+  $("dt").textContent=fD(n.date)+" · IST";
+  $("sty").textContent=DTS[dayType(wdOf(n.date),false)]+" · "+fDs(n.date);
+  if(q)render();
+}
+function tl(r,i,j){
+  return'<ol class="tl">'+r.st.slice(i,j+1).map((s,x)=>`<li class="${x==0?"b":x==j-i?"d":""}"><span class="tl-main"><b>${f12(s.t)}</b>${S[s.s]}</span><span class="tl-role">${x==0?"Board":x==j-i?"Drop":K[s.k]}</span></li>`).join("")+"</ol>"
+}
+const notes=r=>r.note?`<div class="note-box"><strong>Note:</strong> ${r.note}</div>`:"";
+function busCard(o,x,activeIdx,opts){
+  const{isNext,waitMin,live,fromStop,toStop,extraHtml,showTl,attr}=opts;
+  const selCls=x===activeIdx?"sel":"";
+  const upCls=isNext?"up":"";
+  const badge=isNext?`<span class="rbadge gn">NEXT</span>`:`<span class="rbadge bl">R${o.r.n}</span>`;
+  let wBadge="";
+  if(waitMin!=null){
+    if(live&&waitMin===0)wBadge=`<span class="wait-pill now">Departing now</span>`;
+    else wBadge=`<span class="wait-pill ${isNext?"gn":"bl"}">In ${dur(waitMin)}</span>`;
+  }
+  return`<div class="bus-card ${upCls} ${selCls}" ${attr} role="button" tabindex="0" aria-expanded="${showTl?"true":"false"}">
+    <div class="bus-top">
+      <div class="bus-route">${badge}<span>Route ${o.r.n} · ${o.r.name}</span></div>
+      ${wBadge}
+    </div>
+    <div class="bus-times">
+      <div class="tm-col">
+        <div class="tm-big">${f12(o.dep)}</div>
+        <div class="tm-stop">${fromStop}</div>
+      </div>
+      <div class="tm-mid">
+        <span class="tm-dur">${dur(o.arr-o.dep)}</span>
+        <span class="tm-track" aria-hidden="true"></span>
+      </div>
+      <div class="tm-col" style="text-align:right">
+        <div class="tm-big">${f12(o.arr)}</div>
+        <div class="tm-stop">${toStop}</div>
+      </div>
+    </div>
+    ${extraHtml||""}
+    ${notes(o.r)}
+    ${showTl?tl(o.r,o.i,o.j):""}
+    <div class="bus-foot">
+      <span>${showTl?"Tap to hide stops":"Tap for "+((o.j-o.i)+1)+" stops"}</span>
+      <span>${showTl?"▲":"▼"}</span>
+    </div>
+  </div>`;
+}
+function render(){
+  const n=ist(),{a,b,date,hol,pref}=q,out=$("res");
+  if(date<n.date){out.innerHTML='<div class="msg rd">This date has already passed. Choose today or a later date.</div>';return}
+  const live=pref==null&&date===n.date,min=pref!=null?pref:date===n.date?n.min:0;
+  const pl=plan(a,b,date,min,hol);
+  if(!pl){out.innerHTML='<div class="msg rd"><b>No service found</b> for this journey in the next 7 days. Please arrange alternative transport.</div>';return}
+  const onList=pl.res.slice(0,3);
+  if(sel>=onList.length)sel=0;
+  let h=`<div class="disclaimer-mini"><span>Scheduled timings (not live GPS) · Carry Institute ID</span><button type="button" data-goinfo="1">Info</button></div>`;
+  h+=`<div class="sec-hdr"><h2>Onward journey</h2><span class="sec-sub">${fDs(pl.date)} · ${DTS[pl.dt]}</span></div>`;
+  if(pl.k>0)h+=`<div class="msg rd">No more buses today. Next bus is on <b>${fD(pl.date)}</b> at <b>${f12(pl.res[0].dep)}</b>.</div>`;
+  onList.forEach((o,x)=>{
+    const w=pl.k===0?o.dep-min:null;
+    h+=busCard(o,x,sel,{
+      isNext:x===0,waitMin:w,live,fromStop:S[a],toStop:S[b],
+      showTl:x===sel,attr:`data-i="${x}"`
+    });
+  });
+
+  const o=onList[sel],rp=plan(b,a,pl.date,o.arr,hol&&pl.k===0);
+  h+=`<div class="sec-hdr"><h2>Return journey</h2><span class="sec-sub">From ${S[b]}</span></div>`;
+  if(!rp){
+    h+='<div class="msg rd">No return service found in the next 7 days. Please arrange alternative transport.</div>';
+  }else{
+    const retList=rp.res.slice(0,3);
+    if(rsel>=retList.length)rsel=0;
+    if(rp.k>0||rp.date!==pl.date)h+=`<div class="msg rd">No same-day return after ${f12(o.arr)}. Next bus is on <b>${fD(rp.date)}</b> at <b>${f12(rp.res[0].dep)}</b>.</div>`;
+    retList.forEach((r,x)=>{
+      const same=rp.date===pl.date;
+      const extra=same
+        ?`<div class="stay-bar"><span class="stay-chip">Stay: <b>${dur(r.dep-o.arr)}</b></span><span class="stay-chip">Round trip: <b>${dur(r.arr-o.dep)}</b></span></div>`
+        :`<div class="stay-bar"><span class="stay-chip">Next day: ${fDs(rp.date)}</span></div>`;
+      h+=busCard(r,x,rsel,{
+        isNext:x===0,waitMin:null,live:false,fromStop:S[b],toStop:S[a],
+        extraHtml:extra,showTl:x===rsel,attr:`data-r="${x}"`
+      });
+    });
+    h+='<div class="msg gy">Buses do not wait for passengers. Arrive early; seats are first-come, first-served.</div>';
+  }
+  out.innerHTML=h;
+}
+
+$("res").addEventListener("click",e=>{
+  if(e.target.closest&&e.target.closest("[data-goinfo]")){tab(3);return}
+  const t=e.target.closest&&e.target.closest(".bus-card[data-i]");
+  if(t){sel=+t.dataset.i;rsel=0;render();return}
+  const rt=e.target.closest&&e.target.closest(".bus-card[data-r]");
+  if(rt){rsel=+rt.dataset.r;render()}
+});
+$("res").addEventListener("keydown",e=>{
+  if(e.key==="Enter"||e.key===" "){
+    const t=e.target.closest&&e.target.closest(".bus-card[data-i]");
+    if(t){e.preventDefault();sel=+t.dataset.i;rsel=0;render();return}
+    const rt=e.target.closest&&e.target.closest(".bus-card[data-r]");
+    if(rt){e.preventDefault();rsel=+rt.dataset.r;render()}
+  }
+});
+
+function go(){
+  const pt=$("pt").value;
+  q={a:$("a").value,b:$("b").value,date:$("d").value||ist().date,hol:$("hol").checked,pref:pt?+pt.slice(0,2)*60+ +pt.slice(3):null};
+  sel=0;rsel=0;
+  try{localStorage.setItem("iitr-last",JSON.stringify([q.a,q.b]))}catch(e){}
+  syncModeUI();
+  render();
+}
+$("a").onchange=()=>{fillB($("b"),$("a").value,$("b").value);go()};
+$("b").onchange=go;
+$("d").onchange=go;
+$("pt").onchange=go;
+$("hol").onchange=go;
 $("go").onclick=go;
+$("modeBtn").onclick=()=>{
+  const dr=$("timeDrawer");
+  const open=dr.classList.toggle("hide");
+  $("modeBtn").setAttribute("aria-expanded",String(!open));
+};
+$("nowBtn").onclick=()=>{
+  $("d").value=ist().date;$("pt").value="";
+  $("timeDrawer").classList.toggle("hide",true);
+  $("modeBtn").setAttribute("aria-expanded","false");
+  go();showToast("Using current IST time");
+};
+
 const setRoute=(a,b)=>{$("a").value=a;fillB($("b"),a,b);go()};
-$("c2c").onclick=()=>setRoute("c","rly");$("cc").onclick=()=>setRoute("rly","c");
-$("sw").onclick=()=>{const a=$("a").value,b=$("b").value;if(pairs[b]&&pairs[b].includes(a))setRoute(b,a)};
-$("rs").onclick=()=>{q=null;$("res").innerHTML="";$("pt").value="";$("hol").checked=false;$("d").value=ist().date;fillA($("a"),"c");fillB($("b"),"c","nbs")};
-const ls={get:()=>{try{return JSON.parse(localStorage.getItem("iitr-saved")||"[]")}catch(e){return[]}},set:v=>{try{localStorage.setItem("iitr-saved",JSON.stringify(v))}catch(e){}}};
-function chips(){const v=ls.get();$("chips").innerHTML=v.map(([a,b],i)=>`<span><button class="btn" data-g="${i}">★ ${S[a]} → ${S[b]}</button><button class="btn" data-x="${i}" aria-label="Remove saved route">×</button></span>`).join("")}
-$("sv").onclick=()=>{const v=ls.get(),p=[$("a").value,$("b").value];if(!v.some(x=>x[0]===p[0]&&x[1]===p[1])){v.push(p);ls.set(v)}chips()};
-$("chips").onclick=e=>{const v=ls.get(),g=e.target.dataset.g,x=e.target.dataset.x;if(g!=null)setRoute(...v[g]);if(x!=null){v.splice(x,1);ls.set(v);chips()}};
-function sched(){const dt=$("fd").value,fr=$("fr").value,a=$("fa").value,b=$("fb").value,n=ist(),isToday=dt===dayType(wdOf(n.date),false);
-let rs=D[dt].filter(r=>(fr==="all"||String(r.n)===fr)&&(a==="all"||r.st.some(s=>s.s===a&&s.k!=="D"))&&(b==="all"||r.st.some(s=>s.s===b&&s.k!=="P"))&&(a==="all"||b==="all"||find(dt,1,a,b,0).some(o=>o.r===r)));
-$("sch").innerHTML=`<h2 style="margin:0 0 8px">${DT[dt]} schedule</h2>`+(rs.length?rs.map(r=>{const gone=isToday&&r.st[r.st.length-1].t<n.min;return`<div class="card ${gone?"done":""}"><h3>${r.n}. ${r.name} ${gone?'<span class="tag gy">Completed today</span>':'<span class="tag bl">Scheduled</span>'}</h3>${notes(r)}<table><thead><tr><th>Stop</th><th>Time</th><th>Type</th></tr></thead><tbody>${r.st.map((s,i)=>`<tr><td>${S[s.s]}</td><td class="t">${f12(s.t)}</td><td>${i==0?"Departure":i==r.st.length-1?"Arrival":K[s.k]}</td></tr>`).join("")}</tbody></table></div>`}).join(""):'<div class="msg rd">No routes match these filters.</div>')}
+$("c2c").onclick=()=>{setRoute("c","rly");showToast("Main Campus → Railway Station")};
+$("cc").onclick=()=>{setRoute("rly","c");showToast("Railway Station → Main Campus")};
+$("c2b").onclick=()=>{setRoute("c","bela");showToast("Main Campus → Bela Chowk")};
+$("b2c").onclick=()=>{setRoute("bela","c");showToast("Bela Chowk → Main Campus")};
+$("sw").onclick=()=>{
+  const a=$("a").value,b=$("b").value;
+  if(pairs[b]&&pairs[b].includes(a)){setRoute(b,a);showToast("Swapped stops")}
+  else showToast("Reverse direct trip unavailable for this stop");
+};
+$("rs").onclick=()=>{
+  $("pt").value="";$("hol").checked=false;$("d").value=ist().date;
+  $("timeDrawer").classList.toggle("hide",true);
+  $("modeBtn").setAttribute("aria-expanded","false");
+  fillA($("a"),"c");fillB($("b"),"c","nbs");go();showToast("Reset to default");
+};
+
+const ls={
+  get:()=>{try{return JSON.parse(localStorage.getItem("iitr-saved")||"[]")}catch(e){return[]}},
+  set:v=>{try{localStorage.setItem("iitr-saved",JSON.stringify(v))}catch(e){}}
+};
+function chips(){
+  const v=ls.get();
+  $("chips").innerHTML=v.map(([a,b],i)=>`<span class="qchip star"><button type="button" data-g="${i}" style="font-weight:700;color:inherit">★ ${SN[a]||S[a]} → ${SN[b]||S[b]}</button><button type="button" class="qchip-x" data-x="${i}" aria-label="Remove saved route">×</button></span>`).join("");
+}
+$("sv").onclick=()=>{
+  const v=ls.get(),p=[$("a").value,$("b").value];
+  const idx=v.findIndex(x=>x[0]===p[0]&&x[1]===p[1]);
+  if(idx<0){v.push(p);ls.set(v);showToast("Route saved")}
+  else{v.splice(idx,1);ls.set(v);showToast("Removed from saved")}
+  chips();syncModeUI();
+};
+$("chips").onclick=e=>{
+  const v=ls.get(),g=e.target.dataset.g,x=e.target.dataset.x;
+  if(g!=null&&v[g]){setRoute(...v[g]);showToast("Loaded saved route")}
+  if(x!=null){v.splice(x,1);ls.set(v);chips();syncModeUI();showToast("Removed saved route")}
+};
+
+function syncDayPills(){
+  const dt=$("fd").value,n=ist(),todayDt=dayType(wdOf(n.date),false);
+  const p=$("dayPills");
+  if(!p||!p.children)return;
+  for(let i=0;i<p.children.length;i++){
+    const btn=p.children[i],bdt=btn.dataset.dt;
+    btn.setAttribute("aria-pressed",String(bdt===dt));
+    btn.innerHTML=(bdt===todayDt?'<span class="tdot" aria-hidden="true"></span>':"")+DTS[bdt];
+  }
+}
+function sched(){
+  const dt=$("fd").value,fr=$("fr").value,a=$("fa").value,b=$("fb").value,n=ist(),isToday=dt===dayType(wdOf(n.date),false);
+  syncDayPills();
+  const rs=D[dt].filter(r=>(fr==="all"||String(r.n)===fr)&&(a==="all"||r.st.some(s=>s.s===a&&s.k!=="D"))&&(b==="all"||r.st.some(s=>s.s===b&&s.k!=="P"))&&(a==="all"||b==="all"||find(dt,1,a,b,0).some(o=>o.r===r)));
+  let nextHit=false;
+  const cards=rs.map(r=>{
+    const gone=isToday&&r.st[r.st.length-1].t<n.min;
+    const isNext=isToday&&!gone&&!nextHit;
+    if(isNext)nextHit=true;
+    const first=r.st[0],last=r.st[r.st.length-1];
+    const badge=gone?'<span class="tag gy">Completed</span>':isNext?'<span class="tag gn">Next up</span>':'<span class="tag bl">Scheduled</span>';
+    return`<div class="sched-card ${gone?"done":""}">
+      <div class="sched-top">
+        <h3>Route ${r.n} · ${r.name}</h3>
+        ${badge}
+      </div>
+      <div class="sched-meta tnum">
+        <span>${f12(first.t)} → ${f12(last.t)}</span>
+        <span>·</span>
+        <span>${dur(last.t-first.t)}</span>
+        <span>·</span>
+        <span>${r.st.length} stops</span>
+      </div>
+      ${notes(r)}
+      <div class="stop-list">
+        ${r.st.map((s,i)=>`<div class="stop-item">
+          <div class="stop-l">
+            <span class="sdot ${s.k}" aria-hidden="true"></span>
+            <div>
+              <div class="sname">${S[s.s]}</div>
+              <div class="srole">${i===0?"Departure":i===r.st.length-1?"Arrival":K[s.k]}</div>
+            </div>
+          </div>
+          <div class="stime">${f12(s.t)}</div>
+        </div>`).join("")}
+      </div>
+    </div>`;
+  }).join("");
+  $("sch").innerHTML=`<div class="sec-hdr" style="margin-top:4px"><h2>${DT[dt]}</h2><span class="sec-sub">${rs.length} route${rs.length===1?"":"s"}</span></div>`+(rs.length?cards:'<div class="msg rd">No routes match these filters.</div>');
+}
 function setFr(){opts($("fr"),[["all","All routes"]].concat(D[$("fd").value].map(r=>[String(r.n),"Route "+r.n+" – "+r.name])),"all")}
-$("fd").onchange=()=>{setFr();sched()};["fr","fa","fb"].forEach(i=>$(i).onchange=sched);$("pr").onclick=()=>print();
-function tab(n){$("p1").classList.toggle("hide",n!==1);$("p2").classList.toggle("hide",n!==2);$("t1").setAttribute("aria-selected",n===1);$("t2").setAttribute("aria-selected",n===2);if(n===2)sched()}
-$("t1").onclick=()=>tab(1);$("t2").onclick=()=>tab(2);
-(function init(){const n=ist();$("d").value=n.date;$("d").min=n.date;fillA($("a"),"c");fillB($("b"),"c","nbs");
-opts($("fd"),Object.keys(DT).map(k=>[k,DT[k]]),dayType(wdOf(n.date),false));setFr();
-opts($("fa"),[["all","Any"]].concat(Object.keys(S).map(k=>[k,S[k]])),"all");opts($("fb"),[["all","Any"]].concat(Object.keys(S).map(k=>[k,S[k]])),"all");
-chips();tick();setInterval(tick,1000)})();
-</script></body></html>
+$("fd").onchange=()=>{setFr();sched()};
+["fr","fa","fb"].forEach(i=>$(i).onchange=sched);
+$("pr").onclick=()=>print();
+$("clrF").onclick=()=>{setFr();$("fa").value="all";$("fb").value="all";sched();showToast("Filters cleared")};
+$("dayPills").onclick=e=>{
+  const btn=e.target.closest&&e.target.closest("button[data-dt]");
+  if(!btn)return;
+  $("fd").value=btn.dataset.dt;setFr();sched();
+};
+
+function renderStopsDir(){
+  const el=$("stopsDir");if(!el)return;
+  el.innerHTML=Object.keys(S).map(k=>`<div class="dir-row">
+    <div><div style="font-weight:700;font-size:.9rem">${S[k]}</div><div style="font-size:.75rem;color:var(--mu)">Code: ${k.toUpperCase()}</div></div>
+    <div class="dir-acts">
+      <button class="mini-btn" type="button" data-sf="${k}">From</button>
+      <button class="mini-btn" type="button" data-st="${k}">To</button>
+    </div>
+  </div>`).join("");
+}
+$("stopsDir").onclick=e=>{
+  const f=e.target.dataset.sf,t=e.target.dataset.st;
+  if(f){$("a").value=f;fillB($("b"),f,$("b").value);tab(1);go();showToast("Boarding: "+S[f])}
+  if(t){
+    const cur=$("a").value;
+    if(pairs[cur]&&pairs[cur].includes(t)){$("b").value=t}
+    else{$("a").value=t==="c"?"rly":"c";fillB($("b"),$("a").value,t)}
+    tab(1);go();showToast("Destination: "+S[t]);
+  }
+};
+
+function tab(n){
+  $("p1").classList.toggle("hide",n!==1);
+  $("p2").classList.toggle("hide",n!==2);
+  $("p3").classList.toggle("hide",n!==3);
+  $("t1").setAttribute("aria-selected",n===1);
+  $("t2").setAttribute("aria-selected",n===2);
+  $("t3").setAttribute("aria-selected",n===3);
+  if(n===2)sched();
+  if(typeof window!=="undefined"&&window.scrollTo)window.scrollTo(0,0);
+}
+$("t1").onclick=()=>tab(1);
+$("t2").onclick=()=>tab(2);
+$("t3").onclick=()=>tab(3);
+
+function applyTheme(th){
+  if(typeof document==="undefined"||!document.documentElement)return;
+  if(th==="dark"||th==="light")document.documentElement.setAttribute("data-theme",th);
+  else document.documentElement.removeAttribute("data-theme");
+  const isDark=th==="dark"||(!th&&typeof window!=="undefined"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+  const tc=$("tc");if(tc&&tc.setAttribute)tc.setAttribute("content",isDark?"#0f1b33":"#0f2b5b");
+  const ico=$("thmIco");
+  if(ico)ico.innerHTML=isDark
+    ?'<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
+    :'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+}
+$("thm").onclick=()=>{
+  let cur=null;try{cur=localStorage.getItem("iitr-theme")}catch(e){}
+  const sysDark=typeof window!=="undefined"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const next=(cur==="dark"||(!cur&&sysDark))?"light":"dark";
+  try{localStorage.setItem("iitr-theme",next)}catch(e){}
+  applyTheme(next);
+  showToast(next==="dark"?"Dark mode":"Light mode");
+};
+
+(function init(){
+  let savedTheme=null;try{savedTheme=localStorage.getItem("iitr-theme")}catch(e){}
+  applyTheme(savedTheme);
+  const n=ist();$("d").value=n.date;$("d").min=n.date;
+  let last=["c","nbs"];
+  try{const p=JSON.parse(localStorage.getItem("iitr-last")||"null");if(Array.isArray(p)&&S[p[0]]&&pairs[p[0]]&&pairs[p[0]].includes(p[1]))last=p}catch(e){}
+  fillA($("a"),last[0]);fillB($("b"),last[0],last[1]);
+  opts($("fd"),Object.keys(DT).map(k=>[k,DT[k]]),dayType(wdOf(n.date),false));setFr();
+  opts($("fa"),[["all","Any"]].concat(Object.keys(S).map(k=>[k,S[k]])),"all");
+  opts($("fb"),[["all","Any"]].concat(Object.keys(S).map(k=>[k,S[k]])),"all");
+  renderStopsDir();
+  chips();
+  tick();
+  go();
+  setInterval(tick,1000);
+})();
+</script>
+</body>
+</html>
